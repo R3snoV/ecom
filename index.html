@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Store - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">E-Commerce</a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html">Home</a>
+                    <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <!-- Auth links will be added by navigation.js -->
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <h1 style="text-align: center; margin-bottom: 2rem; color: #2c3e50;">Our Products</h1>
+            
+            <!-- Search and Filter -->
+            <div class="search-filter">
+                <div class="search-filter-content">
+                    <input type="text" id="search-input" placeholder="Search products...">
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="hoodie">Hoodies</option>
+                        <option value="tshirt">T-Shirts</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="products-grid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <a href="index.html?category=hoodie">Hoodies</a>
+                    <a href="index.html?category=tshirt">T-Shirts</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Account</h3>
+                    <a href="cart.html">Shopping Cart</a>
+                </div>
+            </div>
+            <p>&copy; 2024 E-Commerce Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+

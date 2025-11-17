@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - E-Commerce Store</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">E-Commerce</a>
+                </div>
+                <nav class="nav">
+                    <a href="index.html">Home</a>
+                    <a href="cart.html">Cart (<span class="cart-count">0</span>)</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <!-- Auth links will be added by navigation.js -->
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <h1 style="text-align: center; margin-bottom: 2rem; color: #2c3e50;">Checkout</h1>
+            
+            <div class="checkout-container">
+                <div class="checkout-form-container">
+                    <h2>Shipping Information</h2>
+                    <form id="checkout-form">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+1234567890">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Shipping Address *</label>
+                            <textarea id="address" name="address" required placeholder="Street address, City, State, ZIP"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-large">Place Order</button>
+                    </form>
+                </div>
+                
+                <div class="order-summary-container">
+                    <h2>Order Summary</h2>
+                    <div id="order-summary-items">
+                        <!-- Order items will be loaded here by JavaScript -->
+                    </div>
+                    <div class="order-summary-total">
+                        <span>Total:</span>
+                        <span id="order-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Shop</h3>
+                    <a href="index.html?category=hoodie">Hoodies</a>
+                    <a href="index.html?category=tshirt">T-Shirts</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Account</h3>
+                    <a href="cart.html">Shopping Cart</a>
+                </div>
+            </div>
+            <p>&copy; 2024 E-Commerce Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Load order summary on checkout page
+        document.addEventListener('DOMContentLoaded', function() {
+            const cart = getCart();
+            const orderSummaryContainer = document.getElementById('order-summary-items');
+            const orderTotal = document.getElementById('order-total');
+            
+            if (cart.length === 0) {
+                orderSummaryContainer.innerHTML = '<p>Your cart is empty. <a href="index.html">Continue shopping</a></p>';
+                if (orderTotal) orderTotal.textContent = '$0.00';
+                const checkoutForm = document.getElementById('checkout-form');
+                if (checkoutForm) {
+                    checkoutForm.style.display = 'none';
+                }
+                setTimeout(() => {
+                    window.location.href = 'cart.html';
+                }, 2000);
+                return;
+            }
+            
+            orderSummaryContainer.innerHTML = cart.map(item => `
+                <div class="order-summary-item">
+                    <span>${item.name} x${item.quantity}</span>
+                    <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                </div>
+            `).join('');
+            
+            if (orderTotal) {
+                orderTotal.textContent = `$${getCartTotal().toFixed(2)}`;
+            }
+        });
+    </script>
+</body>
+</html>
+
